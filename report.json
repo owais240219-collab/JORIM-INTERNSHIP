@@ -1,0 +1,15 @@
+{
+  "students": [
+    {
+      "name": "mukesh",
+      "mark": 88
+    },
+    {
+      "name": "owais",
+      "mark": 90
+    }
+  ],
+  "average": 89.0,
+  "highest": 90,
+  "bad_rows": 2
+}
