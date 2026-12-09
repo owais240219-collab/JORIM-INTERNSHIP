@@ -1,33 +1,28 @@
-import csv
-import json
-
-good = []
-bad = 0
 
 try:
-    with open("marks.csv", newline="", encoding="utf-8") as f:
-        for row in csv.DictReader(f):
-            try:
-                good.append({"name": row["name"].strip(), "mark": int(row["mark"])})
-            except ValueError:
-                bad += 1
-                print("Skipping bad row:", row)
+    f = open("marks.csv")
+    print(f.read())
+    f.close()
 except FileNotFoundError:
-    print("marks.csv not found. Create it in the project folder.")
-    raise SystemExit
+    print("File not found")
 
-marks = [s["mark"] for s in good]
-print("Average:", sum(marks) / len(marks))
-print("Highest:", max(marks))
 
-report = {
-    "students": good,
-    "average": sum(marks) / len(marks),
-    "highest": max(marks),
-    "bad_rows": bad,
-}
+marks = ["85", "seventy", "92", "", "67"]
+good = []
 
-with open("report.json", "w", encoding="utf-8") as f:
-    json.dump(report, f, indent=2)
+for m in marks:
+    try:
+        good.append(int(m))
+    except ValueError:
+        print("Skipping bad value:", m)
 
-print("report.json written")
+print(good)   
+
+
+average = sum(good) / len(good)
+
+with open("report.txt", "w") as f:
+    f.write("Marks: " + str(good) + "\n")
+    f.write("Average: " + str(average) + "\n")
+
+print("Saved")
