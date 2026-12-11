@@ -6,3 +6,9 @@
 - **Problems:** Got "not a git repository" because I was in the wrong folder. Fixed by using `cd` to enter the project folder.
 - **Tomorrow:** Build the expense tracker.
 
+
+## Day 2: 9 Dec 2026 (Wednesday)
+- **Done:** Wrote a word-frequency counter and a duplicate remover that keeps order. Read a marks CSV, skipped bad rows with try/except and wrote a report file.
+- **Learned:** dictionaries with `.get()`, using a set with a list to keep order, `try/except` for `ValueError` and `FileNotFoundError`, and that `print` inside a loop runs on every pass.
+- **Problems:** My file was created inside `.venv`, so Git ignored it. I moved it to the project root. I also ran `git init` in a second folder by mistake, then copied the files into the correct repo and deleted the extra `.git`.
+- **Next:** OOP: classes, `__init__`, `BankAccount`.
