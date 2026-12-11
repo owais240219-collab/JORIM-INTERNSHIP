@@ -1,3 +1,7 @@
 .venv/
 .env
 __pycache__/
+expenses.json
+expenses_export.csv
+expenses.json
+expenses_export.csv
