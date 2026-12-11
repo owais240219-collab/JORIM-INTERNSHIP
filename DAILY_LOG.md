@@ -12,3 +12,9 @@
 - **Learned:** dictionaries with `.get()`, using a set with a list to keep order, `try/except` for `ValueError` and `FileNotFoundError`, and that `print` inside a loop runs on every pass.
 - **Problems:** My file was created inside `.venv`, so Git ignored it. I moved it to the project root. I also ran `git init` in a second folder by mistake, then copied the files into the correct repo and deleted the extra `.git`.
 - **Next:** OOP: classes, `__init__`, `BankAccount`.
+
+## Day 3: 11 Dec 2026 (Friday)
+- **Done:** Learned classes, `__init__`, `self`, `@property` and inheritance. Built BankAccount. Finished the expense tracker, then upgraded it with a class, delete, search, reports and CSV export.
+- **Learned:** keeping data and logic in a class, `defaultdict`, `if __name__ == "__main__"`, and that `git status` tells you what Git can actually see.
+- **Problems:** Worked in the wrong folder twice. Typed a command into the running program by mistake.
+- **Next:** PostgreSQL setup and SQL basics.
