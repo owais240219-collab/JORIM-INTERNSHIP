@@ -18,3 +18,9 @@
 - **Learned:** keeping data and logic in a class, `defaultdict`, `if __name__ == "__main__"`, and that `git status` tells you what Git can actually see.
 - **Problems:** Worked in the wrong folder twice. Typed a command into the running program by mistake.
 - **Next:** PostgreSQL setup and SQL basics.
+
+## Day 4-5: 16 Dec 2026 (Wednesday)
+- **Done:** Set up PostgreSQL and created inventory_db. Practised CREATE, INSERT, SELECT, UPDATE, DELETE, joins, GROUP BY and HAVING.
+- **Learned:** WHERE vs HAVING, foreign keys, always using WHERE with UPDATE and DELETE.
+- **Problems:** Typed SQL into the connection prompts by mistake. Misspelled a column name (reorde_level).
+- **Next:** HTML, CSS and Bootstrap.
