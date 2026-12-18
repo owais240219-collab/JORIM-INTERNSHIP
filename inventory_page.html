@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Smart Inventory</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<nav class="navbar navbar-dark bg-primary">
+  <div class="container">
+    <span class="navbar-brand">Smart Inventory</span>
+    <a class="nav-link text-light" href="#">Products</a>
+  </div>
+</nav>
+
+<main class="container my-4">
+  <div class="row g-3 mb-4">
+    <div class="col-md-4"><div class="card p-3"><div class="text-muted">Products</div><div class="fs-3" id="countCard">0</div></div></div>
+    <div class="col-md-4"><div class="card p-3"><div class="text-muted">Low stock</div><div class="fs-3 text-danger" id="lowCard">0</div></div></div>
+    <div class="col-md-4"><div class="card p-3"><div class="text-muted">Stock value</div><div class="fs-3" id="valueCard">0</div></div></div>
+  </div>
+
+  <h1 class="h4">Products</h1>
+  <div class="table-responsive">
+    <table class="table table-striped align-middle">
+      <thead>
+        <tr><th>Name</th><th>Category</th><th class="text-end">Qty</th><th class="text-end">Price</th><th></th></tr>
+      </thead>
+      <tbody id="productBody"></tbody>
+    </table>
+  </div>
+
+  <h2 class="h5 mt-4">Add product</h2>
+  <form class="row g-2" id="addForm">
+    <div class="col-md-3"><input class="form-control" id="nameInput" placeholder="Name"></div>
+    <div class="col-md-3"><input class="form-control" id="categoryInput" placeholder="Category"></div>
+    <div class="col-md-2"><input class="form-control" id="priceInput" type="number" min="0" step="0.01" placeholder="Price"></div>
+    <div class="col-md-2"><input class="form-control" id="qtyInput" type="number" min="0" step="1" placeholder="Qty"></div>
+    <div class="col-md-2"><button type="submit" class="btn btn-primary w-100">Save</button></div>
+  </form>
+  <div class="text-danger small mt-2" id="errorMsg"></div>
+</main>
+
+<script>
+  const REORDER_LEVEL = 10;
+
+  const products = [
+    { name: "Notebook",    category: "Stationery",  qty: 8,  price: 45 },
+    { name: "Hammer",      category: "Tools",       qty: 2,  price: 300 },
+    { name: "Screwdriver", category: "Tools",       qty: 15, price: 150 },
+    { name: "USB Cable",   category: "Electronics", qty: 54, price: 199 },
+    { name: "Mouse",       category: "Electronics", qty: 30, price: 550 }
+  ];
+
+  const body = document.getElementById("productBody");
+
+  function cell(text, className) {
+    const td = document.createElement("td");
+    td.textContent = text;
+    if (className) td.className = className;
+    return td;
+  }
+
+  function render() {
+    body.innerHTML = "";
+    products.forEach(function (p, index) {
+      const tr = document.createElement("tr");
+      tr.appendChild(cell(p.name));
+      tr.appendChild(cell(p.category));
+
+      const qtyCell = cell(p.qty, "text-end");
+      if (p.qty <= REORDER_LEVEL) {
+        const badge = document.createElement("span");
+        badge.className = "badge text-bg-danger ms-1";
+        badge.textContent = "Low";
+        qtyCell.appendChild(badge);
+      }
+      tr.appendChild(qtyCell);
+      tr.appendChild(cell(p.price, "text-end"));
+
+      const actionCell = document.createElement("td");
+      actionCell.className = "text-end";
+      const btn = document.createElement("button");
+      btn.className = "btn btn-sm btn-outline-danger";
+      btn.textContent = "Delete";
+      btn.dataset.index = index;
+      actionCell.appendChild(btn);
+      tr.appendChild(actionCell);
+
+      body.appendChild(tr);
+    });
+
+    let low = 0, value = 0;
+    products.forEach(function (p) {
+      if (p.qty <= REORDER_LEVEL) low++;
+      value += p.qty * p.price;
+    });
+    document.getElementById("countCard").textContent = products.length;
+    document.getElementById("lowCard").textContent = low;
+    document.getElementById("valueCard").textContent = value.toLocaleString("en-IN");
+  }
+
+  document.getElementById("addForm").addEventListener("submit", function (event) {
+    event.preventDefault();               // stop the page from reloading
+    const name = document.getElementById("nameInput").value.trim();
+    const category = document.getElementById("categoryInput").value.trim();
+    const price = parseFloat(document.getElementById("priceInput").value);
+    const qty = parseInt(document.getElementById("qtyInput").value, 10);
+    const error = document.getElementById("errorMsg");
+
+    if (!name || !category || isNaN(price) || isNaN(qty) || price < 0 || qty < 0) {
+      error.textContent = "Fill in every field with valid values.";
+      return;
+    }
+    error.textContent = "";
+    products.push({ name: name, category: category, qty: qty, price: price });
+    event.target.reset();
+    render();
+  });
+
+  body.addEventListener("click", function (event) {
+    if (event.target.dataset.index !== undefined) {
+      products.splice(Number(event.target.dataset.index), 1);
+      render();
+    }
+  });
+
+  render();
+</script>
+</body>
+</html>
