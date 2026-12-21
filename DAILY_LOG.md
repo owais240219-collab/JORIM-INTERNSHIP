@@ -28,5 +28,5 @@
 ## Day 6: 18 Dec 2026 (Friday)
 - **Done:** Built a responsive Bootstrap inventory page with cards, a table and a form.
 - **Learned:** the Bootstrap grid (row and col-md), responsive tables, badges and buttons.
-- **Problems:** (write anything that went wrong, or None)
+- **Problems:**  None
 - **Next:** JavaScript basics.
